@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism Studio — локальные инструменты</title>
+  <meta name="description" content="Prism Studio — независимая студия локальных инструментов. MindSheet, BYOK Dock и Prism Agent. Открытие 1 января 2027 в 12:00 по Москве.">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Prism Studio — локальные инструменты">
+  <meta property="og:description" content="Три проекта, которые живут на вашем компьютере. Открытие 1 января 2027 в 12:00 МСК.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__mark">
+      <span class="mark-line"></span><span class="mark-line"></span><span class="mark-line"></span>
+    </div>
+    <div class="preloader__name">PRISM STUDIO</div>
+    <div class="preloader__bar"><i></i></div>
+  </div>
+
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Prism Studio — на главную">
+      <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M18 3 32 28H4L18 3Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M18 9v18M9.5 23h17" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="18" cy="23" r="2.2" fill="var(--accent)"/>
+      </svg>
+      <span class="brand__text">Prism <i>Studio</i></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="#projects">Проекты</a>
+      <a href="#manifesto">Манифест</a>
+      <a href="#opening">Открытие</a>
+    </nav>
+    <a class="header-cta" href="#opening">1 января · 12:00</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow">Независимая студия локальных инструментов</p>
+        <h1 id="hero-title">Свет,<br>собранный <em>в инструменты.</em></h1>
+        <p class="hero__lead">Prism Studio делает приложения, которые живут на вашем компьютере. Ваши карты, ключи и данные остаются у вас — облако только по вашему выбору.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">Смотреть проекты <span aria-hidden="true">↘</span></a>
+          <a class="btn btn--ghost" href="#manifesto">О студии</a>
+        </div>
+        <div class="hero__note"><span class="status-dot"></span>Открытие студии — 1 января 2027, 12:00 МСК</div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <div class="prism-stage">
+          <div class="orbit orbit--one"></div>
+          <div class="orbit orbit--two"></div>
+          <div class="prism-glow"></div>
+          <svg class="prism-svg" viewBox="0 0 420 420">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+                <stop offset=".5" stop-color="#d7ff73" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#8db4ff" stop-opacity=".16"/>
+              </linearGradient>
+              <linearGradient id="beamA" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#d7ff73" stop-opacity="0"/>
+                <stop offset=".6" stop-color="#d7ff73" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#d7ff73" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="beamB" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#8db4ff" stop-opacity="0"/>
+                <stop offset=".6" stop-color="#8db4ff" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#8db4ff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="beamC" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff9b76" stop-opacity="0"/>
+                <stop offset=".6" stop-color="#ff9b76" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#ff9b76" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="beam beam--a" d="M205 245 390 110l-8 150Z" fill="url(#beamA)"/>
+            <path class="beam beam--b" d="M205 245 394 292l-90 84Z" fill="url(#beamB)"/>
+            <path class="beam beam--c" d="M205 245 32 350l92-136Z" fill="url(#beamC)"/>
+            <polygon points="210,74 330,300 90,300" fill="url(#glass)" stroke="url(#glass)" stroke-width="2"/>
+            <path d="M210 74v226M150 300l60-226 60 226" fill="none" stroke="#f4f1e8" stroke-opacity=".22" stroke-width="1"/>
+            <path d="M204 190 210 74l7 116" fill="none" stroke="#d7ff73" stroke-opacity=".7" stroke-width="1.3"/>
+            <circle cx="210" cy="245" r="4" fill="#d7ff73"/>
+            <circle cx="210" cy="245" r="16" fill="none" stroke="#d7ff73" stroke-opacity=".28"/>
+          </svg>
+          <div class="prism-label prism-label--one">ваши данные</div>
+          <div class="prism-label prism-label--two">ваши ключи</div>
+          <div class="prism-label prism-label--three">ваши карты</div>
+        </div>
+      </div>
+
+      <div class="countdown-wrap" id="opening">
+        <div class="countdown-head">
+          <span class="eyebrow">Открытие студии</span>
+          <span class="countdown-date">01.01.2027 · 12:00 МСК</span>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite" aria-label="До открытия студии">
+          <div class="countdown__cell"><strong data-days>00</strong><span>дней</span></div>
+          <div class="countdown__cell"><strong data-hours>00</strong><span>часов</span></div>
+          <div class="countdown__cell"><strong data-minutes>00</strong><span>минут</span></div>
+          <div class="countdown__cell"><strong data-seconds>00</strong><span>секунд</span></div>
+        </div>
+        <p class="countdown-note" id="countdownNote">Три проекта. Одна студия. Открываемся в полдень.</p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>ЛОКАЛЬНО ПО УМОЛЧАНИЮ</span><i>✦</i><span>ВАШИ КЛЮЧИ</span><i>✦</i><span>ВАШИ КАРТЫ</span><i>✦</i><span>БЕЗ ЭКОСИСТЕМЫ РАДИ ЭКОСИСТЕМЫ</span><i>✦</i><span>PRISM STUDIO</span><i>✦</i>
+        <span>ЛОКАЛЬНО ПО УМОЛЧАНИЮ</span><i>✦</i><span>ВАШИ КЛЮЧИ</span><i>✦</i><span>ВАШИ КАРТЫ</span><i>✦</i><span>БЕЗ ЭКОСИСТЕМЫ РАДИ ЭКОСИСТЕМЫ</span><i>✦</i><span>PRISM STUDIO</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">01 — Проекты</p>
+          <h2 id="projects-title">Три инструмента <em>для вашего компьютера.</em></h2>
+        </div>
+        <p class="section-lede">Разные задачи, один принцип: данные принадлежат вам. Открывайте — и смотрите, как они работают.</p>
+      </div>
+
+      <div class="projects__grid">
+        <a class="project project--mindsheet reveal" href="https://mindsheet.ru/" target="_blank" rel="noopener" data-tilt>
+          <div class="project__top"><span class="project__num">01</span><span class="project__kind">карты мыслей</span><span class="project__arrow" aria-hidden="true">↗</span></div>
+          <div class="project__orb" aria-hidden="true"></div>
+          <h3>MindSheet</h3>
+          <p class="project__tagline">Карты мыслей, которые думают вместе с вами.</p>
+          <p class="project__desc">Ветки, листы, теги и заметки на одном спокойном холсте. ИИ-чат правит карту, а синхронизация переносит её на другое устройство в зашифрованном виде.</p>
+          <div class="project__tags"><span>macOS</span><span>Windows</span><span>Linux</span><span>ИИ-помощник</span></div>
+          <span class="project__link">Открыть MindSheet <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="project project--byok reveal" href="https://byokdock.ru/" target="_blank" rel="noopener" data-tilt>
+          <div class="project__top"><span class="project__num">02</span><span class="project__kind">AI-ключи</span><span class="project__arrow" aria-hidden="true">↗</span></div>
+          <div class="project__orb" aria-hidden="true"></div>
+          <h3>BYOK Dock</h3>
+          <p class="project__tagline">Все ваши AI-ключи — в одном доке.</p>
+          <p class="project__desc">Локальный шлюз для API-ключей: один ключ для инструментов и команды. Ключи провайдеров остаются на устройстве, а работать можно с любым совместимым клиентом.</p>
+          <div class="project__tags"><span>OpenAI-совместимый</span><span>Открытый код</span><span>Команда</span></div>
+          <span class="project__link">Открыть BYOK Dock <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="project project--agent reveal" href="https://prismagent.ru/" target="_blank" rel="noopener" data-tilt>
+          <div class="project__top"><span class="project__num">03</span><span class="project__kind">локальный ИИ-агент</span><span class="project__arrow" aria-hidden="true">↗</span></div>
+          <div class="project__orb" aria-hidden="true"></div>
+          <h3>Prism Agent</h3>
+          <p class="project__tagline">ИИ-агент, который работает на вашем компьютере.</p>
+          <p class="project__desc">Пять режимов, работа с файлами и документами, размышления модели и подтверждение перед каждым действием. Всё — в одной папке на вашем устройстве.</p>
+          <div class="project__tags"><span>macOS</span><span>Windows</span><span>Linux</span><span>Свой ключ</span></div>
+          <span class="project__link">Открыть Prism Agent <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="manifesto__intro reveal">
+        <p class="eyebrow">02 — Манифест</p>
+        <h2 id="manifesto-title">Не экосистема.<br><em>Студия.</em></h2>
+        <p>Мы не строим башню с общим аккаунтом и обязательным облаком. Мы делаем несколько хороших инструментов, у каждого — своё имя, свой сайт и своя задача. Prism Studio — только подпись мастера.</p>
+      </div>
+      <div class="manifesto__list">
+        <article class="principle reveal"><span>01</span><h3>Ваши данные — ваши</h3><p>Локально по умолчанию. Облако подключается только тогда, когда вы сами этого хотите, и только с шифрованием.</p></article>
+        <article class="principle reveal"><span>02</span><h3>Один инструмент — одна задача</h3><p>Никаких «всё-в-одном». Каждый проект решает свою задачу хорошо, а не изображает платформу.</p></article>
+        <article class="principle reveal"><span>03</span><h3>Показываем, а не обещаем</h3><p>Ссылки на проекты — сразу, без ожидания. Если что-то не готово, мы так и пишем.</p></article>
+      </div>
+    </section>
+
+    <section class="closing reveal">
+      <p class="eyebrow">03 — Открытие</p>
+      <h2>Первый свет — <em>1 января.</em></h2>
+      <p>Prism Studio открывается 1 января 2027 года в 12:00 по Москве. Три проекта — MindSheet, BYOK Dock и Prism Agent — уже ждут по ссылкам выше.</p>
+      <a class="btn btn--primary" href="#projects">Выбрать инструмент <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__brand"><span class="footer__mark">△</span><span>Prism Studio</span></div>
+    <p>Независимая студия локальных инструментов. Основана 1 января 2027.</p>
+    <div class="footer__links"><a href="#projects">Проекты</a><a href="#manifesto">Манифест</a><span>© 2027</span></div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
