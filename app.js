@@ -10,7 +10,10 @@
     if (!preloader || preloaderDone) return;
     preloaderDone = true;
     preloader.classList.add('is-hidden');
-    window.setTimeout(() => { preloader.hidden = true; }, 650);
+    window.setTimeout(() => {
+      preloader.hidden = true;
+      if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+    }, 650);
   }
 
   // One preloader, one hide. The second timer is only a failsafe if load never fires.
