@@ -10,10 +10,12 @@
   <meta property="og:description" content="Три проекта, которые живут на вашем компьютере. Открытие 1 января 2027 в 12:00 МСК.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261230-4">
+  <link rel="stylesheet" href="styles.css?v=20261230-5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
+  <div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__mark">
       <span class="mark-line"></span><span class="mark-line"></span><span class="mark-line"></span>
@@ -55,6 +57,7 @@
           <a class="btn btn--ghost" href="#manifesto">О студии</a>
         </div>
         <div class="hero__note"><span class="status-dot"></span>Открытие студии — 1 января 2027, 12:00 МСК</div>
+        <a class="hero__scroll" href="#projects"><span>листайте</span><i aria-hidden="true"></i></a>
       </div>
 
       <div class="hero__art" aria-hidden="true">
@@ -191,6 +194,6 @@
     <div class="footer__links"><a href="#projects">Проекты</a><a href="#manifesto">Манифест</a><span>© 2027</span></div>
   </footer>
 
-  <script src="app.js?v=20261230-4" defer></script>
+  <script src="app.js?v=20261231-1" defer></script>
 </body>
 </html>
