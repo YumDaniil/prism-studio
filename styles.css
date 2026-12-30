@@ -44,8 +44,8 @@ img, svg { display: block; }
 .site-header, main, .site-footer { position: relative; z-index: 2; }
 
 /* preloader */
-.preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--bg); transition: opacity .7s cubic-bezier(.2,.7,.2,1), visibility .7s; animation: preloaderFallback .01s 4s forwards; }
-@keyframes preloaderFallback { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--bg); opacity: 1; visibility: visible; transition: opacity .55s cubic-bezier(.2,.7,.2,1), visibility .55s; }
+.preloader[hidden] { display: none !important; }
 .preloader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .preloader__mark { display: flex; align-items: center; gap: 7px; height: 46px; }
 .preloader__mark .mark-line { width: 2px; height: 34px; background: var(--ink); border-radius: 2px; animation: preloaderPulse 1.1s ease-in-out infinite; }

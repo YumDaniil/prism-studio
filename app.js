@@ -5,16 +5,21 @@
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const preloader = document.getElementById('preloader');
 
+  let preloaderDone = false;
   function hidePreloader() {
-    if (preloader && !preloader.classList.contains('is-hidden')) {
-      preloader.classList.add('is-hidden');
-      window.setTimeout(() => { preloader.hidden = true; }, 800);
-    }
+    if (!preloader || preloaderDone) return;
+    preloaderDone = true;
+    preloader.classList.add('is-hidden');
+    window.setTimeout(() => { preloader.hidden = true; }, 650);
   }
 
-  // Preloader: hide on load, with a hard failsafe so a slow font/script never blocks the page.
-  window.addEventListener('load', () => window.setTimeout(hidePreloader, reduceMotion ? 0 : 650), { once: true });
-  window.setTimeout(hidePreloader, 3200);
+  // One preloader, one hide. The second timer is only a failsafe if load never fires.
+  if (document.readyState === 'complete') {
+    window.setTimeout(hidePreloader, reduceMotion ? 0 : 450);
+  } else {
+    window.addEventListener('load', () => window.setTimeout(hidePreloader, reduceMotion ? 0 : 450), { once: true });
+  }
+  window.setTimeout(hidePreloader, 2800);
 
   // Countdown to the studio opening: 1 January 2027, 12:00 MSK.
   const target = new Date('2027-01-01T12:00:00+03:00').getTime();
