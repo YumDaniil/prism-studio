@@ -164,18 +164,15 @@
   const progressBar = document.querySelector('#scrollProgress i');
   const header = document.querySelector('.site-header');
   const pointerGlow = document.getElementById('pointerGlow');
-  let scrollRaf = 0;
 
   function updateScrollUI() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
-    scrollRaf = 0;
   }
-  window.addEventListener('scroll', () => {
-    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollUI);
-  }, { passive: true });
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
   updateScrollUI();
 
   // Active section in the header navigation.
